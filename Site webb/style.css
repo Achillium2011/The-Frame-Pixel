@@ -1,0 +1,337 @@
+/* --- Variables de Couleur (Moderne) --- */
+:root {
+    --bg-color: #1a1a1a;
+    --bg-glass: rgba(35, 35, 35, 0.7); /* Fond pour l'effet verre */
+    --border-glass: rgba(255, 255, 255, 0.1); /* Bordure subtile */
+    --text-color: #e0e0e0;
+    --text-color-secondary: #aaaaaa;
+    --accent-color: #30c59b; /* Un turquoise moderne */
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* --- Styles Globaux --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    /* Ajout d'un fond subtil pour que l'effet verre fonctionne mieux */
+    background-image: radial-gradient(circle at top left, #2a2a2a, var(--bg-color));
+    background-attachment: fixed;
+    color: var(--text-color);
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px; /* Arrondir toutes les images */
+}
+
+/* --- Navigation (Glassmorphism) --- */
+.navbar {
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* Pour Safari */
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    font-weight: 500;
+    color: var(--text-color-secondary);
+    font-size: 1.1rem;
+    padding: 0.5rem 0;
+    transition: all 0.3s ease;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+    color: #ffffff;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+/* --- Section Hero (Accueil) --- */
+.hero {
+    /* Nous enlevons le gradient pour un look plus "design" */
+    background-color: #1f1f1f;
+    text-align: left;
+    padding: 6rem 2rem;
+    border-radius: 12px;
+    margin: 2rem auto;
+    max-width: 1100px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--accent-color); /* Utilisation de l'accent */
+    text-align: center;
+}
+
+/* --- Cartes (Glassmorphism pour Projets et Blog) --- */
+.card {
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0; /* Arrondi seulement en haut */
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: #ffffff;
+}
+
+/* --- Grille pour Blog --- */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* --- Grille pour Galerie --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.gallery-item {
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.gallery-item:hover {
+     transform: scale(1.05) rotate(1deg);
+     box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px; /* Arrondi complet pour la galerie */
+}
+
+/* --- Footer --- */
+.footer {
+    text-align: center;
+    padding: 3rem 1rem;
+    margin-top: 4rem;
+    background-color: #111;
+    color: var(--text-color-secondary);
+}
+
+
+/* =========================================
+   8. SECTION LOGOS PARTENAIRES ALÉATOIRES
+   ========================================= */
+
+.logo-section {
+    /* Utilise le même style de conteneur que le .hero pour les marges */
+    max-width: 1100px;
+    margin: 4rem auto 2rem; 
+    padding: 2rem 20px;
+    text-align: center;
+}
+
+.logo-section h2 {
+    color: #ffffff;
+    margin-bottom: 3rem;
+    font-size: 2rem;
+}
+
+.logo-container {
+    display: flex; 
+    justify-content: center; /* Centrage initial */
+    align-items: center;
+    flex-wrap: wrap; 
+    gap: 20px; /* Espace minimal entre les logos */
+    padding: 20px 0;
+}
+
+.logo {
+    width: 130px; /* Taille légèrement augmentée pour un meilleur impact */
+    height: auto;
+    
+    /* Effet stylisé : gris et légèrement transparents pour la discrétion */
+    filter: grayscale(100%) opacity(60%); 
+    transition: all 0.5s ease-in-out; 
+    
+    /* Propriétés pour l'effet aléatoire */
+    margin: 20px 30px; 
+    cursor: default;
+}
+
+.logo:hover {
+    /* Le logo reprend sa couleur native au survol */
+    filter: grayscale(0%) opacity(100%); 
+    transform: scale(1.1); /* Petit zoom pour accentuer l'interaction */
+}
+
+/* --- DISPOSITION ALÉATOIRE (Rotation pour l'effet "non aligné") --- */
+.logo-1 {
+    transform: rotate(-4deg);
+}
+
+.logo-2 {
+    transform: rotate(6deg) scale(0.95); /* Plus petit et rotation positive */
+    margin-top: 40px; 
+}
+
+.logo-3 {
+    transform: rotate(0deg); 
+}
+
+.logo-4 {
+    transform: rotate(-8deg) scale(1.05); /* Plus grand et rotation négative */
+}
+
+.logo-5 {
+    transform: rotate(3deg);
+    margin-bottom: 40px; 
+}
+
+
+
+@media (max-width: 768px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    
+    .navbar {
+        padding: 1rem; 
+    }
+
+    .nav-links {
+        gap: 1.5rem; 
+        flex-wrap: wrap; 
+        justify-content: center; 
+    }
+
+    .nav-links a {
+        font-size: 1rem; 
+    }
+
+  
+    .hero {
+        padding: 4rem 1.5rem; 
+        margin: 1rem auto; 
+    }
+
+    .hero h1 {
+        font-size: 2.25rem; 
+    }
+
+    .hero p {
+        font-size: 1.15rem; 
+        line-height: 1.5;
+    }
+
+    
+    .card-content {
+        padding: 1.25rem;
+    }
+
+    .card-content h3 {
+        font-size: 1.3rem; 
+    }
+
+
+}
+
+
+@media (max-width: 400px) {
+    .hero h1 {
+        font-size: 2rem; 
+    }
+
+}
+
+/* =========================================
+   9. RESPONSIVITÉ LOGOS (Intégration Mobile)
+   ========================================= */
+
+@media (max-width: 768px) {
+    .logo-section {
+        margin-top: 2rem; 
+        padding: 1rem;
+    }
+
+    .logo {
+        width: 100px; /* Réduction de la taille des logos */
+        margin: 15px 10px;
+        /* Sur mobile, on enlève la rotation et on met la couleur complète pour simplifier */
+        transform: none !important; 
+        filter: grayscale(0%) opacity(100%); 
+    }
+}
